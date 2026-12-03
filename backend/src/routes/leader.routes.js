@@ -13,8 +13,8 @@ router.post('/club/logo', makeUploader('clubs').single('logo'), controller.updat
 
 router.get('/events', controller.listEvents);
 router.get('/events/:id', validateId, controller.getEvent);
-router.post('/events', requireFields('title', 'date', 'start_time', 'max_capacity', 'category'), controller.createEvent);
-router.put('/events/:id', validateId, controller.updateEvent);
+router.post('/events', makeUploader('events').single('image'), requireFields('title', 'date', 'start_time', 'max_capacity', 'category'), controller.createEvent);
+router.put('/events/:id', validateId, makeUploader('events').single('image'), controller.updateEvent);
 router.post('/events/:id/publish', validateId, controller.publishEvent);
 router.post('/events/:id/cancel', validateId, controller.cancelEvent);
 router.delete('/events/:id', validateId, controller.deleteEvent);

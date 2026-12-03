@@ -7,6 +7,7 @@ const CATEGORIES = [
 ];
 
 export default function EventForm({ initial, busy, error, onSubmit, submitLabel }) {
+  const [image, setImage] = useState(null);
   const [form, setForm] = useState({
     title: initial?.title || '',
     description: initial?.description || '',
@@ -20,7 +21,13 @@ export default function EventForm({ initial, busy, error, onSubmit, submitLabel 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSubmit(form); }}>
+    <form onSubmit={(e) => {
+      e.preventDefault();
+      const fd = new FormData();
+      Object.entries(form).forEach(([key, value]) => fd.append(key, value));
+      if (image) fd.append('image', image);
+      onSubmit(fd);
+    }}>
       {error && <div className="form-error" role="alert">{error}</div>}
 
       <div className="form-field">
@@ -75,6 +82,22 @@ export default function EventForm({ initial, busy, error, onSubmit, submitLabel 
           onChange={set('max_capacity')}
           required
         />
+      </div>
+
+      <div className="form-field">
+        <label className="form-label" htmlFor="image">Affiche de l'événement (optionnel)</label>
+        <input
+          id="image"
+          type="file"
+          className="form-input"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(e) => setImage(e.target.files[0] || null)}
+        />
+        {initial?.image && !image && (
+          <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--ink-faint)' }}>
+            Une affiche est déjà définie — choisissez un fichier pour la remplacer.
+          </p>
+        )}
       </div>
 
       <button className="btn btn-primary" disabled={busy}>{submitLabel}</button>

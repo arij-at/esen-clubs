@@ -77,6 +77,13 @@ export default function EventDetailsPage() {
 
   return (
     <div className="container">
+      {event.image && (
+        <img
+          className="event-poster"
+          src={`/uploads/${event.image}`}
+          alt={`Affiche — ${event.title}`}
+        />
+      )}
       <div className="event-hero">
         <div className="event-info">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

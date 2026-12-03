@@ -53,7 +53,7 @@ async function getEvent(req, res) {
 
 async function createEvent(req, res) {
   try {
-    const id = await leaderModel.createEvent(req.club.id, req.body);
+    const id = await leaderModel.createEvent(req.club.id, req.body, req.file);
     res.status(201).json({ id });
   } catch (err) {
     handleAppError(res, err);
@@ -62,7 +62,7 @@ async function createEvent(req, res) {
 
 async function updateEvent(req, res) {
   try {
-    await leaderModel.updateEvent(req.club.id, Number(req.params.id), req.body);
+    await leaderModel.updateEvent(req.club.id, Number(req.params.id), req.body, req.file);
     res.json({ updated: true });
   } catch (err) {
     handleAppError(res, err);

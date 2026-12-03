@@ -118,7 +118,7 @@ function validateEventPayload({ title, date, start_time, max_capacity, category 
   }
 }
 
-async function createEvent(clubId, data) {
+async function createEvent(clubId, data, file) {
   validateEventPayload(data);
   const [result] = await pool.query(
     `INSERT INTO events (club_id, title, description, date, start_time, location, category, image, max_capacity, status)
@@ -131,7 +131,7 @@ async function createEvent(clubId, data) {
       data.start_time.length === 5 ? data.start_time + ':00' : data.start_time,
       data.location || null,
       data.category,
-      data.image || null,
+      data.image || (file ? `events/${file.filename}` : null),
       parseInt(data.max_capacity, 10),
       data.status === 'published' ? 'published' : 'draft'
     ]
@@ -139,7 +139,7 @@ async function createEvent(clubId, data) {
   return result.insertId;
 }
 
-async function updateEvent(clubId, eventId, data) {
+async function updateEvent(clubId, eventId, data, file) {
   const event = await getOwnEvent(clubId, eventId);
   if (!event) throw createError(404, 'Événement introuvable.');
   if (event.status === 'cancelled') {
@@ -172,7 +172,7 @@ async function updateEvent(clubId, eventId, data) {
       data.start_time ?? event.start_time,
       data.location ?? event.location,
       data.category ?? event.category,
-      data.image ?? event.image,
+      file ? `events/${file.filename}` : (data.image ?? event.image),
       newCapacity,
       eventId,
       clubId
