@@ -16,7 +16,7 @@ export default function LeaderEventsPage() {
   }
   useEffect(() => {
     load();
-    if (params.get('created')) setMessage('Événement créé en brouillon. Publiez-le quand vous êtes prêt.');
+    if (params.get('created')) setMessage('Événement créé en brouillon — il n\'apparaîtra pas sur le site public tant qu\'il n\'est pas publié. Cliquez sur « Publier » ci-dessous.');
   }, []);
 
   async function act(id, action, confirmText) {

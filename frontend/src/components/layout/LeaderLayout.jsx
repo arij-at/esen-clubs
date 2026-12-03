@@ -37,6 +37,11 @@ export default function LeaderLayout() {
           <NavLink to="/leader/club" className={navClass}>Mon club</NavLink>
           <NavLink to="/leader/events" className={navClass}>Gérer les événements</NavLink>
           <NavLink to="/leader/events/new" className={navClass}>Créer un événement</NavLink>
+          <div className="leader-nav-sep" />
+          <span className="leader-nav-title">Site public</span>
+          <NavLink to="/" end className={navClass}>Accueil</NavLink>
+          <NavLink to="/events" className={navClass}>Événements</NavLink>
+          <NavLink to="/clubs" className={navClass}>Clubs</NavLink>
         </nav>
         <div className="leader-side-foot">
           <span>{user.firstName} {user.lastName}</span>
