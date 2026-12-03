@@ -1,0 +1,9 @@
+node_modules/
+dist/
+configuration/.env
+backend/src/uploads/clubs/*
+backend/src/uploads/events/*
+!backend/src/uploads/clubs/.gitkeep
+!backend/src/uploads/events/.gitkeep
+*.log
+.DS_Store

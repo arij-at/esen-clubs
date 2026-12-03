@@ -1,0 +1,68 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--esen-blue-deep);
+}
+
+h1 { font-size: 28px; letter-spacing: -0.01em; }
+h2 { font-size: 21px; }
+h3 { font-size: 17px; }
+
+p { margin: 0; }
+
+a { color: var(--esen-blue); text-decoration: none; }
+a:hover { color: var(--esen-blue-dark); }
+
+img { max-width: 100%; display: block; }
+
+button { font: inherit; cursor: pointer; }
+
+input, select, textarea { font: inherit; color: var(--ink); }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--s-5);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--esen-blue);
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 var(--s-4); }
+  h1 { font-size: 24px; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--esen-blue);
+  outline-offset: 2px;
+}
