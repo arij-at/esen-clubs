@@ -1,3 +1,5 @@
+import logoUrl from '../assets/esen-logo.png';
+
 export function LogoMark({ size = 36 }) {
   const dots = [];
   const rings = [
@@ -30,26 +32,10 @@ export function LogoMark({ size = 36 }) {
 
 export function LogoFull({ compact = false }) {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-      <LogoMark size={compact ? 30 : 38} />
-      <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-        <span
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontWeight: 700,
-            fontSize: compact ? 18 : 21,
-            letterSpacing: '0.06em',
-            color: 'var(--esen-blue-dark)'
-          }}
-        >
-          ESEN
-        </span>
-        {!compact && (
-          <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.02em', color: 'var(--ink-soft)' }}>
-            École Supérieure de l'Économie Numérique
-          </span>
-        )}
-      </span>
-    </span>
+    <img
+      src={logoUrl}
+      alt="ESEN — École Supérieure de l'Économie Numérique"
+      style={{ height: compact ? 34 : 56, width: 'auto', display: 'block' }}
+    />
   );
 }
